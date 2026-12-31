@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Besley Variable', 'Rockwell', serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  /* Teal, sage and black come from the café's own printed menu; yolk from the plate. */
+  --color-teal: #45a8a0;
+  --color-teal-deep: #1b635d;
+  --color-sage: #d3dfd6;
+  --color-ink: #111716;
+  --color-soft: #47524f;
+  --color-paper: #fcfdfb;
+  --color-yolk: #ffb52b;
+
+  --header: 4.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-yolk);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4.5vw, 4rem);
+}
+
+@utility title {
+  font-size: clamp(1.875rem, 1.1rem + 3.6vw, 4.25rem);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* Scooped corners, after the plaques on the printed menu. The shape sits on a
+   pseudo-element so the mask never clips the text or the focus ring. */
+@utility plaque {
+  --r: 9px;
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--plaque, var(--color-ink));
+    transition: background-color 0.2s;
+    mask:
+      radial-gradient(circle at 0 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 0 / 51% 51% no-repeat,
+      radial-gradient(circle at 100% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle at 0 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 100% / 51% 51% no-repeat,
+      radial-gradient(circle at 100% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 100% 100% / 51% 51% no-repeat;
+  }
+}
+
+@utility logo-mark {
+  display: block;
+  aspect-ratio: 1804 / 1178;
+  background: currentColor;
+  mask: url('/logo.svg') center / contain no-repeat;
+}
+
+/* Holds the 3:4 plate photo at cover size, uncropped, so it can be panned. */
+@utility pan-photo {
+  --w: max(100cqw, 75cqh);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 3 / 4;
+  left: calc(50cqw - var(--w) / 2);
+  top: calc(50cqh - var(--w) / 1.5);
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 0.2s;
+  &:hover {
+    text-underline-offset: 0.45em;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-width: 0;
+  height: 3.125rem;
+  padding-inline: 0.875rem;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
